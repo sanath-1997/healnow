@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Frustration Analyzer',
+  title: 'Heal Now',
   description: 'Check your frustration level with a quick quiz.',
 };
 

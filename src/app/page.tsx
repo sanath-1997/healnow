@@ -24,13 +24,13 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
       <div className="absolute top-6 left-6 flex items-center gap-2 text-foreground/80">
         <HeartPulse className="h-6 w-6 text-primary" />
-        <h1 className="text-xl font-bold">Frustration Analyzer</h1>
+        <h1 className="text-xl font-bold">Heal Now</h1>
       </div>
 
       {gameState === 'landing' && (
         <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500">
           <h2 className="text-3xl md:text-4xl font-bold">
-            How Frayed Are Your Nerves?
+            How messed up are you ?
           </h2>
           <p className="text-lg text-muted-foreground">
             Before we proceed, let's check how messed up you are with this small 7-question quiz. It won't take much time.
