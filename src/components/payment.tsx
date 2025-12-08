@@ -8,9 +8,15 @@ import { Check } from 'lucide-react';
 
 export function Payment() {
   const [showDiscount, setShowDiscount] = useState(false);
+  const [showDiscountQuestion, setShowDiscountQuestion] = useState(false);
 
   const regularPrice = 199;
   const discountedPrice = 49;
+
+  const handleApplyDiscount = () => {
+    setShowDiscount(true);
+    setShowDiscountQuestion(false);
+  }
 
   return (
     <Card className="w-full max-w-lg animate-in fade-in duration-500">
@@ -35,15 +41,31 @@ export function Payment() {
                 <Button size="lg" className="w-full">
                     Buy Now for ₹{showDiscount ? discountedPrice : regularPrice}
                 </Button>
-                {!showDiscount && (
+                
+                {!showDiscount && !showDiscountQuestion && (
                     <Button
                         size="lg"
-                        onClick={() => setShowDiscount(true)}
+                        onClick={() => setShowDiscountQuestion(true)}
                         className="w-full mt-4 bg-yellow-400 text-yellow-900 hover:bg-yellow-500"
                     >
                         Apply Discount
                     </Button>
                 )}
+
+                {showDiscountQuestion && (
+                  <div className="w-full mt-4 text-center">
+                    <p className="font-semibold mb-4">Will you follow the blog closely?</p>
+                    <div className="space-y-2">
+                        <Button size="lg" className="w-full" onClick={handleApplyDiscount}>
+                            Yes I will definetly
+                        </Button>
+                        <Button size="lg" variant="outline" className="w-full" onClick={handleApplyDiscount}>
+                            Yes I will try
+                        </Button>
+                    </div>
+                  </div>
+                )}
+
                 {showDiscount && (
                     <Badge variant="secondary" className="mt-4">
                         🎉 Discount Applied!
