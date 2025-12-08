@@ -11,7 +11,7 @@ export function Payment() {
   const [showDiscountQuestion, setShowDiscountQuestion] = useState(false);
 
   const regularPrice = 199;
-  const discountedPrice = 49;
+  const discountedPrice = 39;
 
   const handleApplyDiscount = () => {
     setShowDiscount(true);
