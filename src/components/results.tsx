@@ -8,6 +8,7 @@ import { minScore, maxScore } from '@/lib/quiz-data';
 
 type ResultsProps = {
   score: number;
+  onGetFix: () => void;
 };
 
 type Interpretation = {
@@ -40,7 +41,7 @@ const getInterpretation = (percentage: number): Interpretation => {
   };
 };
 
-export function Results({ score }: ResultsProps) {
+export function Results({ score, onGetFix }: ResultsProps) {
   const percentage = ((score - minScore) / (maxScore - minScore)) * 100;
   const interpretation = getInterpretation(percentage);
 
@@ -82,10 +83,8 @@ export function Results({ score }: ResultsProps) {
         </div>
 
         <div className="flex flex-col items-center gap-4">
-          <Button asChild size="lg" className="w-full md:w-auto">
-            <a href="#" target="_blank" rel="noopener noreferrer">
-              Get the Fix
-            </a>
+          <Button size="lg" className="w-full md:w-auto" onClick={onGetFix}>
+            Get the Fix
           </Button>
         </div>
       </CardContent>

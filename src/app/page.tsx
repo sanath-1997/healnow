@@ -4,10 +4,11 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Quiz } from '@/components/quiz';
 import { Results } from '@/components/results';
+import { Payment } from '@/components/payment';
 import { HeartPulse } from 'lucide-react';
 
 export default function Home() {
-  const [gameState, setGameState] = useState<'landing' | 'quiz' | 'results'>('landing');
+  const [gameState, setGameState] = useState<'landing' | 'quiz' | 'results' | 'payment'>('landing');
   const [score, setScore] = useState(0);
 
   const handleQuizComplete = (finalScore: number) => {
@@ -15,6 +16,10 @@ export default function Home() {
     setGameState('results');
   };
   
+  const handleShowPayment = () => {
+    setGameState('payment');
+  }
+
   const handleRestart = () => {
     setScore(0);
     setGameState('landing');
@@ -44,7 +49,9 @@ export default function Home() {
 
       {gameState === 'quiz' && <Quiz onComplete={handleQuizComplete} />}
       
-      {gameState === 'results' && <Results score={score} />}
+      {gameState === 'results' && <Results score={score} onGetFix={handleShowPayment} />}
+
+      {gameState === 'payment' && <Payment />}
     </main>
   );
 }
