@@ -8,7 +8,6 @@ import { minScore, maxScore } from '@/lib/quiz-data';
 
 type ResultsProps = {
   score: number;
-  onRestart: () => void;
 };
 
 type Interpretation = {
@@ -41,7 +40,7 @@ const getInterpretation = (percentage: number): Interpretation => {
   };
 };
 
-export function Results({ score, onRestart }: ResultsProps) {
+export function Results({ score }: ResultsProps) {
   const percentage = ((score - minScore) / (maxScore - minScore)) * 100;
   const interpretation = getInterpretation(percentage);
 
@@ -87,9 +86,6 @@ export function Results({ score, onRestart }: ResultsProps) {
             <a href="#" target="_blank" rel="noopener noreferrer">
               Get the PDF Blog for a Permanent Fix
             </a>
-          </Button>
-          <Button variant="outline" onClick={onRestart} className="w-full md:w-auto">
-            Take the Quiz Again
           </Button>
         </div>
       </CardContent>

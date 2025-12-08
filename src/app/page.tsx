@@ -44,7 +44,7 @@ export default function Home() {
 
       {gameState === 'quiz' && <Quiz onComplete={handleQuizComplete} />}
       
-      {gameState === 'results' && <Results score={score} onRestart={handleRestart} />}
+      {gameState === 'results' && <Results score={score} />}
     </main>
   );
 }
