@@ -25,7 +25,7 @@ export function Payment() {
             <div className="p-6 flex flex-col items-center text-center">
                 <h3 className="text-2xl font-bold">The Complete Guide</h3>
                 <p className="text-5xl font-bold my-4">
-                    ${showDiscount ? discountedPrice : regularPrice}
+                    ₹{showDiscount ? discountedPrice : regularPrice}
                 </p>
                 <ul className="space-y-2 text-muted-foreground text-sm mb-6">
                     <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>Actionable strategies</span></li>
@@ -33,7 +33,7 @@ export function Payment() {
                     <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>Permanent solutions</span></li>
                 </ul>
                 <Button size="lg" className="w-full">
-                    Buy Now for ${showDiscount ? discountedPrice : regularPrice}
+                    Buy Now for ₹{showDiscount ? discountedPrice : regularPrice}
                 </Button>
                 {!showDiscount && (
                     <Button
