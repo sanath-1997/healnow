@@ -84,7 +84,7 @@ export function Results({ score }: ResultsProps) {
         <div className="flex flex-col items-center gap-4">
           <Button asChild size="lg" className="w-full md:w-auto">
             <a href="#" target="_blank" rel="noopener noreferrer">
-              Get the PDF Blog for a Permanent Fix
+              Get the Fix
             </a>
           </Button>
         </div>
