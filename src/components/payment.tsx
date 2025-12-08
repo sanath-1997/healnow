@@ -5,10 +5,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Check } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
+// This is a workaround for the fact that the Razorpay script is loaded externally
+// and the TypeScript compiler doesn't know about the `Razorpay` global object.
+declare const window: any;
 
 export function Payment() {
   const [showDiscount, setShowDiscount] = useState(false);
   const [showDiscountQuestion, setShowDiscountQuestion] = useState(false);
+  const { toast } = useToast();
 
   const regularPrice = 199;
   const discountedPrice = 39;
@@ -16,7 +22,63 @@ export function Payment() {
   const handleApplyDiscount = () => {
     setShowDiscount(true);
     setShowDiscountQuestion(false);
-  }
+  };
+
+  const handlePayment = () => {
+    if (typeof window.Razorpay === 'undefined') {
+        toast({
+            variant: "destructive",
+            title: "Uh oh! Something went wrong.",
+            description: "Razorpay script not loaded. Please check your internet connection and try again."
+        });
+        return;
+    }
+
+    const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'YOUR_KEY_ID', // Replace with your Key ID
+        amount: (showDiscount ? discountedPrice : regularPrice) * 100,
+        currency: 'INR',
+        name: 'Heal Now',
+        description: 'The Complete Guide to a Permanent Fix',
+        // image: '/logo.png', // URL to your logo
+        handler: function (response: any) {
+            // This function is called after the payment is successful
+            console.log(response);
+            toast({
+                title: "Payment Successful!",
+                description: `Payment ID: ${response.razorpay_payment_id}`,
+            });
+            // Here you can handle the successful payment, like redirecting to a thank you page
+            // or storing the payment info.
+        },
+        prefill: {
+            // We recommend using the prefill option to auto-fill customer's contact information.
+            name: 'John Doe',
+            email: 'john.doe@example.com',
+            contact: '9999999999',
+        },
+        notes: {
+            address: 'Razorpay Corporate Office',
+        },
+        theme: {
+            color: '#4DB6AC', // Corresponds to your primary theme color
+        },
+    };
+
+    const rzp1 = new window.Razorpay(options);
+    
+    rzp1.on('payment.failed', function (response: any) {
+        // This function is called if the payment fails
+        console.error(response.error);
+        toast({
+            variant: "destructive",
+            title: "Payment Failed",
+            description: response.error.description || 'Something went wrong.',
+        });
+    });
+
+    rzp1.open();
+  };
 
   return (
     <Card className="w-full max-w-lg animate-in fade-in duration-500">
@@ -38,7 +100,7 @@ export function Payment() {
                     <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>Real-life examples</span></li>
                     <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>Permanent solutions</span></li>
                 </ul>
-                <Button size="lg" className="w-full">
+                <Button size="lg" className="w-full" onClick={handlePayment}>
                     Buy Now for ₹{showDiscount ? discountedPrice : regularPrice}
                 </Button>
                 
