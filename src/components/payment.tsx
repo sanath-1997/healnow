@@ -36,8 +36,12 @@ export function Payment() {
                     Buy Now for ${showDiscount ? discountedPrice : regularPrice}
                 </Button>
                 {!showDiscount && (
-                    <Button variant="link" onClick={() => setShowDiscount(true)} className="mt-2">
-                        I want a Discount
+                    <Button
+                        size="lg"
+                        onClick={() => setShowDiscount(true)}
+                        className="w-full mt-4 bg-yellow-400 text-yellow-900 hover:bg-yellow-500"
+                    >
+                        Apply Discount
                     </Button>
                 )}
                 {showDiscount && (
