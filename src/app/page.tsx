@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useRouter } from 'next/navigation';
@@ -19,8 +20,8 @@ export default function Home() {
       </div>
       <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
         <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500 pt-24">
-          <div className="bg-background/80 p-6 rounded-lg border text-sm text-foreground/90 space-y-4">
-            <p className="font-bold text-center text-base flex items-center justify-center">
+          <div className="bg-background/80 p-6 rounded-lg border text-base text-foreground/90 space-y-4">
+            <p className="font-bold text-center text-lg flex items-center justify-center">
               Please read this patiently. Patience is the Key
               <HeartPulse className="h-4 w-4 text-primary ml-2" />
             </p>
