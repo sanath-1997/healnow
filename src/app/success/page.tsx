@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,7 +12,7 @@ export default function SuccessPage() {
             Congrats for taking the step forward 🥳
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-6 prose prose-lg max-w-none">
+        <CardContent className="space-y-12 prose prose-lg max-w-none">
           <p>
             Here are five important things that can really help you reduce and
             overcome frustration. For each one, you’ll find a simple
@@ -459,3 +460,5 @@ export default function SuccessPage() {
     </main>
   );
 }
+
+    
