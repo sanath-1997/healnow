@@ -20,12 +20,30 @@ export function Payment() {
 
   const regularPrice = 199;
   const discountedPrice = 39;
+  const [displayPrice, setDisplayPrice] = useState(regularPrice);
 
   useEffect(() => {
     if (searchParams.get('discount') === 'true') {
       setShowDiscount(true);
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    if (showDiscount) {
+      let currentPrice = regularPrice;
+      const interval = setInterval(() => {
+        if (currentPrice > discountedPrice) {
+          const decrement = Math.max(1, Math.ceil((currentPrice - discountedPrice) / 10));
+          currentPrice = Math.max(discountedPrice, currentPrice - decrement);
+          setDisplayPrice(currentPrice);
+        } else {
+          clearInterval(interval);
+        }
+      }, 50); // Adjust speed of animation here
+
+      return () => clearInterval(interval);
+    }
+  }, [showDiscount]);
 
   const handlePayment = () => {
     router.push('/success');
@@ -87,6 +105,8 @@ export function Payment() {
     */
   };
 
+  const finalPrice = showDiscount ? discountedPrice : regularPrice;
+
   return (
     <Card className="w-full max-w-lg animate-in fade-in duration-500">
       <CardHeader className="text-center">
@@ -99,16 +119,30 @@ export function Payment() {
         <div className="rounded-lg border bg-card text-card-foreground shadow-sm">
             <div className="p-6 flex flex-col items-center text-center">
                 <h3 className="text-2xl font-bold">The Complete Guide</h3>
-                <p className="text-5xl font-bold my-4">
-                    ₹{showDiscount ? discountedPrice : regularPrice}
-                </p>
+                <div className="my-4">
+                  {showDiscount ? (
+                     <div className="flex items-baseline justify-center gap-2">
+                        <p className="text-3xl font-bold text-muted-foreground line-through">
+                           ₹{regularPrice}
+                        </p>
+                        <p className="text-5xl font-bold">
+                           ₹{displayPrice}
+                        </p>
+                     </div>
+                  ) : (
+                     <p className="text-5xl font-bold">
+                        ₹{displayPrice}
+                     </p>
+                  )}
+                </div>
+
                 <ul className="space-y-2 text-muted-foreground text-sm mb-6">
                     <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>Actionable strategies</span></li>
                     <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>Real-life examples</span></li>
                     <li className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" /><span>Permanent solutions</span></li>
                 </ul>
                 <Button size="lg" className="w-full" onClick={handlePayment}>
-                    Buy Now for ₹{showDiscount ? discountedPrice : regularPrice}
+                    Buy Now for ₹{finalPrice}
                 </Button>
                 
                 {!showDiscount && (
