@@ -114,7 +114,7 @@ export function Payment() {
                 {!showDiscount && (
                     <Button
                         onClick={() => router.push('/discount')}
-                        className="w-full mt-4"
+                        className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90"
                     >
                         I need Discount
                     </Button>
