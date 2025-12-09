@@ -24,16 +24,17 @@ export default function Home() {
               <p className="font-bold text-center text-base flex items-center justify-center">
                   Please read this patiently. Patience is the Key <HeartPulse className="h-4 w-4 text-primary ml-2" />
               </p>
-              <p className="font-medium">You might have heard feel-good quotes from your friends, family, or peers like:</p>
               <p>
-                  Sometimes life feels unbearably heavy—personal emotions, professional pressure, and social expectations all stacking up until it’s too much. Take a breath, pause, and allow yourself some kindness. Things are always gonna get worse before they get better.
-              </p>
-              <p>It is nice and comforting to hear such things. <span className="font-bold">But here’s the truth:</span></p>
-              <p>
-                  Comforting words can calm you for a moment, but they don’t solve the problem. The frustration returns, and we don’t want that cycle anymore. We don’t just need temporary relief—we need a real, permanent fix.
+                Frustration can feel incredibly heavy — whether it comes from personal struggles, professional pressure, or social expectations stacking up all at once 💭. Feeling exhausted doesn’t mean you’re weak; it simply means you’ve been carrying too much for too long 🖤.
               </p>
               <p>
-                  And that’s exactly what this PDF blog is designed to help you with.
+                And yes, I can comfort you with warm, understanding words… but I know that alone won’t fix the situation. Even the love and support from friends, family, or peers can soothe your emotions, but they can’t solve the root of the problem. Temporary comfort helps you breathe, but it doesn’t create lasting change 🌿.
+              </p>
+              <p>
+                What you truly need is a permanent solution — something that allows you to face the same challenges in the future with confidence, clarity, and emotional strength. A way to become the kind of person who remains steady even when life gets loud ✨.
+              </p>
+              <p>
+                This PDF blog can help you do exactly that. The methods inside aren’t just motivational lines — they are practices that guide you out of this cycle and gradually shape you into someone stronger, calmer, and fully in control of your mind and life 🌟.
               </p>
           </div>
           <Button size="lg" onClick={handleShowPayment}>
