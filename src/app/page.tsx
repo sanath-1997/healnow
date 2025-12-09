@@ -18,10 +18,10 @@ export default function Home() {
           <HeartPulse className="h-6 w-6 text-primary" />
           <h1 className="text-xl font-bold">Heal Now</h1>
         </div>
-        <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500 mt-16 sm:mt-0">
+        <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500">
           <div className="bg-background/80 p-6 rounded-lg border text-sm text-foreground/90 space-y-4">
             <p className="font-bold text-center text-base flex items-center justify-center">
-              Please read this patiently. Patience is the Key{' '}
+              Please read this patiently. Patience is the Key
               <HeartPulse className="h-4 w-4 text-primary ml-2" />
             </p>
             <p>
