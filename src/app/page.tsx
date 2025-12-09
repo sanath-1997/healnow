@@ -27,19 +27,19 @@ export default function Home() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
-              <span>A. Just a little stressed</span>
+              <span>A. Just a little stressed 😊</span>
               <span className="text-xs text-primary-foreground/70">Least</span>
             </Button>
             <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
-              <span>B. Feeling pretty overwhelmed</span>
+              <span>B. Feeling pretty overwhelmed 😟</span>
               <span></span>
             </Button>
             <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
-              <span>C. It's getting hard to handle</span>
+              <span>C. It's getting hard to handle 😥</span>
               <span></span>
             </Button>
             <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
-              <span>D. I'm at my breaking point</span>
+              <span>D. I'm at my breaking point 😭</span>
               <span className="text-xs text-primary-foreground/70">Most</span>
             </Button>
           </CardContent>
