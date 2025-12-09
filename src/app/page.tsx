@@ -3,9 +3,6 @@
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { HeartPulse } from 'lucide-react';
-import { Payment } from '@/components/payment';
-import { Slider } from '@/components/ui/slider';
-import { Label } from '@/components/ui/label';
 
 export default function Home() {
   const router = useRouter();
@@ -39,32 +36,6 @@ export default function Home() {
             <p>
               This PDF blog can help you do exactly that. The methods inside aren’t just motivational lines — they are practices that guide you out of this cycle and gradually shape you into someone stronger, calmer, and fully in control of your mind and life 🌟.
             </p>
-            
-            <div className="space-y-4 pt-4">
-              <Label htmlFor="frustration-scale" className="font-bold text-base">
-                On a scale of 1 - 10, how messed up are you?
-              </Label>
-              <Slider
-                id="frustration-scale"
-                defaultValue={[5]}
-                min={1}
-                max={10}
-                step={1}
-                className="my-4"
-              />
-              <div className="flex justify-between text-xs text-muted-foreground">
-                <span>1</span>
-                <span>2</span>
-                <span>3</span>
-                <span>4</span>
-                <span>5</span>
-                <span>6</span>
-                <span>7</span>
-                <span>8</span>
-                <span>9</span>
-                <span>10</span>
-              </div>
-            </div>
           </div>
           <Button size="lg" onClick={handleShowSuccess}>
             Get the Fix
