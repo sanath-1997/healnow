@@ -14,6 +14,22 @@ export default {
         headline: ['Inter', 'sans-serif'],
         code: ['monospace'],
       },
+      typography: ({ theme }) => ({
+        DEFAULT: {
+          css: {
+            'h1, h2, h3, h4, h5, h6': {
+              color: theme('colors.foreground'),
+              fontWeight: '700',
+            },
+            p: {
+              color: theme('colors.foreground / 90%'),
+            },
+             strong: {
+              color: theme('colors.foreground'),
+            },
+          },
+        },
+      }),
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
@@ -95,5 +111,5 @@ export default {
       },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
 } satisfies Config;

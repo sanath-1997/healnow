@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +16,7 @@ export function Payment() {
   const [showDiscount, setShowDiscount] = useState(false);
   const [showDiscountQuestion, setShowDiscountQuestion] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   const regularPrice = 199;
   const discountedPrice = 39;
@@ -48,8 +50,8 @@ export function Payment() {
                 title: "Payment Successful!",
                 description: `Payment ID: ${response.razorpay_payment_id}`,
             });
-            // Here you can handle the successful payment, like redirecting to a thank you page
-            // or storing the payment info.
+            // Redirect to a success page
+            router.push('/success');
         },
         prefill: {
             // We recommend using the prefill option to auto-fill customer's contact information.
