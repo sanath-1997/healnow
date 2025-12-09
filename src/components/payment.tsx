@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -14,17 +14,18 @@ declare const window: any;
 
 export function Payment() {
   const [showDiscount, setShowDiscount] = useState(false);
-  const [showDiscountQuestion, setShowDiscountQuestion] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const regularPrice = 199;
   const discountedPrice = 39;
 
-  const handleApplyDiscount = () => {
-    setShowDiscount(true);
-    setShowDiscountQuestion(false);
-  };
+  useEffect(() => {
+    if (searchParams.get('discount') === 'true') {
+      setShowDiscount(true);
+    }
+  }, [searchParams]);
 
   const handlePayment = () => {
     router.push('/success');
@@ -110,28 +111,13 @@ export function Payment() {
                     Buy Now for ₹{showDiscount ? discountedPrice : regularPrice}
                 </Button>
                 
-                {!showDiscount && !showDiscountQuestion && (
+                {!showDiscount && (
                     <Button
-                        variant="link"
-                        onClick={() => setShowDiscountQuestion(true)}
-                        className="w-full mt-4 text-primary"
+                        onClick={() => router.push('/discount')}
+                        className="w-full mt-4"
                     >
-                        Apply Discount
+                        I need Discount
                     </Button>
-                )}
-
-                {showDiscountQuestion && (
-                  <div className="w-full mt-4 text-center">
-                    <p className="font-semibold mb-4">Will you follow the practices closely?</p>
-                    <div className="space-y-2">
-                        <Button size="lg" className="w-full" onClick={handleApplyDiscount}>
-                            Yes I will definetly
-                        </Button>
-                        <Button size="lg" variant="outline" className="w-full" onClick={handleApplyDiscount}>
-                            Yes I will try
-                        </Button>
-                    </div>
-                  </div>
                 )}
 
                 {showDiscount && (
