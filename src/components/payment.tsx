@@ -112,9 +112,9 @@ export function Payment() {
                 
                 {!showDiscount && !showDiscountQuestion && (
                     <Button
-                        size="lg"
+                        variant="link"
                         onClick={() => setShowDiscountQuestion(true)}
-                        className="w-full mt-4 bg-yellow-400 text-yellow-900 hover:bg-yellow-500"
+                        className="w-full mt-4 text-primary"
                     >
                         Apply Discount
                     </Button>
@@ -122,7 +122,7 @@ export function Payment() {
 
                 {showDiscountQuestion && (
                   <div className="w-full mt-4 text-center">
-                    <p className="font-semibold mb-4">Will you follow the blog closely?</p>
+                    <p className="font-semibold mb-4">Will you follow the practices closely?</p>
                     <div className="space-y-2">
                         <Button size="lg" className="w-full" onClick={handleApplyDiscount}>
                             Yes I will definetly
