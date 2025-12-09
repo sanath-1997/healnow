@@ -20,7 +20,7 @@ export default function Home() {
           <h1 className="text-xl font-bold">Heal Now</h1>
         </div>
       {!showPayment ? (
-        <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500">
+        <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500 mt-16 sm:mt-0">
            <div className="bg-background/80 p-4 rounded-lg border text-sm text-foreground/90 space-y-4">
               <p className="font-bold text-center text-base">
                   Please read this patiently. Patience is the Key{' '}
