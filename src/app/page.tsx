@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Payment } from '@/components/payment';
-import { Heart } from 'lucide-react';
 import { HeartPulse } from 'lucide-react';
 
 export default function Home() {
@@ -23,8 +22,7 @@ export default function Home() {
         <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500 mt-16 sm:mt-0">
            <div className="bg-background/80 p-4 rounded-lg border text-sm text-foreground/90 space-y-4">
               <p className="font-bold text-center text-base">
-                  Please read this patiently. Patience is the Key{' '}
-                  <Heart className="inline-block h-4 w-4 text-red-500 fill-red-500 align-text-bottom" />
+                  Please read this patiently. Patience is the Key
               </p>
               <p className="font-medium">You might have heard feel-good quotes from your friends, family, or peers like:</p>
               <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground">
