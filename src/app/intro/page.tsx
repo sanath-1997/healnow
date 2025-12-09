@@ -26,16 +26,16 @@ export default function IntroPage() {
               <HeartPulse className="h-4 w-4 text-primary ml-2" />
             </p>
             <p>
-              Frustration can feel incredibly heavy — whether it comes from personal struggles, professional pressure, or social expectations stacking up all at once 💭. Feeling exhausted doesn’t mean you’re weak; it simply means you’ve been carrying too much for too long 🖤.
+              Frustration can feel incredibly heavy — whether it rises from personal struggles, professional pressure, or social expectations stacking up all at once 💭. Feeling exhausted doesn’t mean you’re weak; it simply means you’ve been carrying too much for too long 🖤.
             </p>
             <p>
-              And yes, I can comfort you with warm, understanding words… but I know that alone won’t fix the situation. Even the love and support from friends, family, or peers can soothe your emotions, but they can’t solve the root of the problem. Temporary comfort helps you breathe, but it doesn’t create lasting change 🌿.
+              And even though I can comfort you more, I know that comfort alone won’t fix the situation. The love and support from friends, family, or peers can soothe your heart for a moment, but they can’t heal the root of the problem. Temporary comfort helps you breathe… but it doesn’t create lasting change 🌿.
             </p>
             <p>
-              What you truly need is a permanent solution — something that allows you to face the same challenges in the future with confidence, clarity, and emotional strength. A way to become the kind of person who remains steady even when life gets loud ✨.
+             What you truly need is a permanent solution — something that gives you the strength to face future challenges with confidence, clarity, and emotional balance. A way to become the kind of person who stays calm, steady, and centered even when life becomes loud and overwhelming ✨.
             </p>
             <p>
-              This PDF blog can help you do exactly that. The methods inside aren’t just motivational lines — they are practices that guide you out of this cycle and gradually shape you into someone stronger, calmer, and fully in control of your mind and life 🌟.
+              This PDF blog is designed to help you do exactly that. The methods inside aren’t just motivational quotes — they’re real practices that guide you out of this cycle and gradually shape you into someone stronger, calmer, and fully in control of your mind and your life 🌟.
             </p>
           </div>
           <Button size="lg" onClick={handleShowSuccess}>
