@@ -21,9 +21,9 @@ export default function IntroPage() {
       <main className="flex min-h-screen flex-col items-center justify-center p-4 pt-24 sm:p-8">
         <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500">
           <div className="bg-background/80 p-6 rounded-lg border text-lg text-foreground/90 space-y-4">
-            <p className="font-bold text-center text-xl flex items-center justify-center">
+            <p className="font-bold text-center text-xl flex items-center justify-center bg-red-500/10 text-red-700 p-3 rounded-md">
               Please read this patiently. Patience is the Key
-              <HeartPulse className="h-4 w-4 text-primary ml-2" />
+              <HeartPulse className="h-4 w-4 text-red-700 ml-2" />
             </p>
             <p>
               Frustration can feel incredibly heavy — whether it rises from personal struggles, professional pressure, or social expectations stacking up all at once 💭. Feeling exhausted doesn’t mean you’re weak; it simply means you’ve been carrying too much for too long 🖤.
