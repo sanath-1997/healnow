@@ -1,12 +1,38 @@
 
 'use client';
 
+import { useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Download } from 'lucide-react';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 export default function SuccessPage() {
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  const handleDownload = () => {
+    const input = contentRef.current;
+    if (input) {
+      html2canvas(input, { scale: 2 }).then((canvas) => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = canvas.width;
+        const imgHeight = canvas.height;
+        const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+        const imgX = (pdfWidth - imgWidth * ratio) / 2;
+        const imgY = 0;
+        pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
+        pdf.save('heal-now-guide.pdf');
+      });
+    }
+  };
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
-      <Card className="w-full max-w-4xl animate-in fade-in duration-500">
+    <main className="relative flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
+      <Card ref={contentRef} className="w-full max-w-4xl animate-in fade-in duration-500">
         <CardHeader>
           <CardTitle className="text-3xl font-bold text-center">
             Congrats for taking the step forward 🥳
@@ -22,7 +48,7 @@ export default function SuccessPage() {
             in control of your mind and emotions.
           </p>
 
-          <div>
+          <div className="space-y-8">
             <h2 className="font-bold text-2xl">1. 🌱 Mindset</h2>
             <p>
               Your mindset is the way you think, react, and interpret the world
@@ -91,7 +117,7 @@ export default function SuccessPage() {
               notice a massive shift in how you handle difficult situations.
             </p>
           </div>
-          <div>
+          <div className="space-y-8">
             <h2 className="font-bold text-2xl">2. 🎭 Escaping the matrix</h2>
             <p>
               “Escaping the matrix” doesn’t mean breaking out of a literal
@@ -171,7 +197,7 @@ export default function SuccessPage() {
             </p>
           </div>
 
-          <div>
+          <div className="space-y-8">
             <h2 className="font-bold text-2xl">3. 🧘 Relaxed body and mind</h2>
             <p>
               A relaxed body and mind doesn’t mean you have no problems. It means
@@ -263,7 +289,7 @@ export default function SuccessPage() {
             </p>
           </div>
 
-          <div>
+          <div className="space-y-8">
             <h2 className="font-bold text-2xl">4. 🤝 Humbleness and Compassion</h2>
             <p>
               Humbleness and compassion are not weaknesses. They are two of the
@@ -365,7 +391,7 @@ export default function SuccessPage() {
             </p>
           </div>
 
-          <div>
+          <div className="space-y-8">
             <h2 className="font-bold text-2xl">5. 🎯 What Is Focus?</h2>
             <p>
               Focus is the ability to direct your mind toward one thing at a
@@ -446,6 +472,7 @@ export default function SuccessPage() {
               It builds patience and emotional stability. It strengthens your
               attention and presence. It gives your mind a “reset button.” It
               reduces stress caused by multitasking. It helps you respond
+
               calmly instead of reacting emotionally. A focused mind doesn’t
               get frustrated quickly. It stays steady and clear, no matter what
               problems come. After 1–2 weeks of this daily drill, you will
@@ -457,8 +484,12 @@ export default function SuccessPage() {
           </div>
         </CardContent>
       </Card>
+      <Button 
+        onClick={handleDownload}
+        className="fixed bottom-8 right-8 rounded-full h-16 w-16 shadow-lg"
+      >
+        <Download className="h-6 w-6" />
+      </Button>
     </main>
   );
 }
-
-    
