@@ -27,6 +27,9 @@ export function Payment() {
   };
 
   const handlePayment = () => {
+    router.push('/success');
+    
+    /*
     if (typeof window.Razorpay === 'undefined') {
         toast({
             variant: "destructive",
@@ -80,6 +83,7 @@ export function Payment() {
     });
 
     rzp1.open();
+    */
   };
 
   return (
