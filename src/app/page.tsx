@@ -3,45 +3,47 @@
 
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { HeartPulse } from 'lucide-react';
 
 export default function Home() {
   const router = useRouter();
 
-  const handleShowSuccess = () => {
-    router.push('/payment');
+  const handleOptionClick = () => {
+    router.push('/intro');
   };
 
   return (
     <div className="relative min-h-screen w-full">
-      <div className="absolute top-6 left-6 flex items-center gap-2 text-foreground/80">
+       <div className="absolute top-6 left-6 flex items-center gap-2 text-foreground/80">
         <HeartPulse className="h-6 w-6 text-primary" />
         <h1 className="text-xl font-bold">Heal Now</h1>
       </div>
       <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
-        <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500 pt-24">
-          <div className="bg-background/80 p-6 rounded-lg border text-base text-foreground/90 space-y-4">
-            <p className="font-bold text-center text-lg flex items-center justify-center">
-              Please read this patiently. Patience is the Key
-              <HeartPulse className="h-4 w-4 text-primary ml-2" />
-            </p>
-            <p>
-              Frustration can feel incredibly heavy — whether it comes from personal struggles, professional pressure, or social expectations stacking up all at once 💭. Feeling exhausted doesn’t mean you’re weak; it simply means you’ve been carrying too much for too long 🖤.
-            </p>
-            <p>
-              And yes, I can comfort you with warm, understanding words… but I know that alone won’t fix the situation. Even the love and support from friends, family, or peers can soothe your emotions, but they can’t solve the root of the problem. Temporary comfort helps you breathe, but it doesn’t create lasting change 🌿.
-            </p>
-            <p>
-              What you truly need is a permanent solution — something that allows you to face the same challenges in the future with confidence, clarity, and emotional strength. A way to become the kind of person who remains steady even when life gets loud ✨.
-            </p>
-            <p>
-              This PDF blog can help you do exactly that. The methods inside aren’t just motivational lines — they are practices that guide you out of this cycle and gradually shape you into someone stronger, calmer, and fully in control of your mind and life 🌟.
-            </p>
-          </div>
-          <Button size="lg" onClick={handleShowSuccess}>
-            Get the Fix
-          </Button>
-        </div>
+        <Card className="w-full max-w-md animate-in fade-in duration-500">
+          <CardHeader className="text-center">
+            <CardTitle className="text-2xl font-bold">How messed up are you in life?</CardTitle>
+            <CardDescription>Choose the option that best describes you.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
+              <span>A. Just a little stressed</span>
+              <span className="text-xs text-primary-foreground/70">Least</span>
+            </Button>
+            <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
+              <span>B. Feeling pretty overwhelmed</span>
+              <span></span>
+            </Button>
+            <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
+              <span>C. It's getting hard to handle</span>
+              <span></span>
+            </Button>
+            <Button size="lg" className="w-full justify-between" onClick={handleOptionClick}>
+              <span>D. I'm at my breaking point</span>
+              <span className="text-xs text-primary-foreground/70">Most</span>
+            </Button>
+          </CardContent>
+        </Card>
       </main>
     </div>
   );
