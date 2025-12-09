@@ -1,38 +1,12 @@
 
 'use client';
 
-import { useRef } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 
 export default function SuccessPage() {
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  const handleDownload = () => {
-    const input = contentRef.current;
-    if (input) {
-      html2canvas(input, { scale: 2 }).then((canvas) => {
-        const imgData = canvas.toDataURL('image/png');
-        const pdf = new jsPDF('p', 'mm', 'a4');
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = pdf.internal.pageSize.getHeight();
-        const imgWidth = canvas.width;
-        const imgHeight = canvas.height;
-        const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
-        const imgX = (pdfWidth - imgWidth * ratio) / 2;
-        const imgY = 0;
-        pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
-        pdf.save('heal-now-guide.pdf');
-      });
-    }
-  };
-
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
-      <Card ref={contentRef} className="w-full max-w-4xl animate-in fade-in duration-500">
+      <Card className="w-full max-w-4xl animate-in fade-in duration-500 my-16">
         <CardHeader>
           <CardTitle className="text-3xl font-bold text-center">
             Congrats for taking the step forward 🥳
@@ -484,12 +458,8 @@ export default function SuccessPage() {
           </div>
         </CardContent>
       </Card>
-      <Button 
-        onClick={handleDownload}
-        className="fixed bottom-8 right-8 rounded-full h-16 w-16 shadow-lg"
-      >
-        <Download className="h-6 w-6" />
-      </Button>
     </main>
   );
 }
+
+    
