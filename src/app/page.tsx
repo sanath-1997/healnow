@@ -25,9 +25,9 @@ export default function Home() {
                   Please read this patiently. Patience is the Key <HeartPulse className="h-4 w-4 text-primary ml-2" />
               </p>
               <p className="font-medium">You might have heard feel-good quotes from your friends, family, or peers like:</p>
-              <blockquote className="text-muted-foreground">
-                  "Sometimes life feels unbearably heavy—personal emotions, professional pressure, and social expectations all stacking up until it’s too much. Take a breath, pause, and allow yourself some kindness. Things are always gonna get worse before they get better."
-              </blockquote>
+              <p>
+                  Sometimes life feels unbearably heavy—personal emotions, professional pressure, and social expectations all stacking up until it’s too much. Take a breath, pause, and allow yourself some kindness. Things are always gonna get worse before they get better.
+              </p>
               <p>It is nice and comforting to hear such things. <span className="font-bold">But here’s the truth:</span></p>
               <p>
                   Comforting words can calm you for a moment, but they don’t solve the problem. The frustration returns, and we don’t want that cycle anymore. We don’t just need temporary relief—we need a real, permanent fix.
