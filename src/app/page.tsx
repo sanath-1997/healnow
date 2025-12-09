@@ -25,7 +25,7 @@ export default function Home() {
                   Please read this patiently. Patience is the Key
               </p>
               <p className="font-medium">You might have heard feel-good quotes from your friends, family, or peers like:</p>
-              <blockquote className="border-l-4 border-primary pl-4 italic text-muted-foreground">
+              <blockquote className="text-muted-foreground">
                   "Sometimes life feels unbearably heavy—personal emotions, professional pressure, and social expectations all stacking up until it’s too much. Take a breath, pause, and allow yourself some kindness. Things are always gonna get worse before they get better."
               </blockquote>
               <p>It is nice and comforting to hear such things. <span className="font-bold">But here’s the truth:</span></p>
