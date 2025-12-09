@@ -12,12 +12,12 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
-      <>
-        <div className="absolute top-6 left-6 flex items-center gap-2 text-foreground/80">
-          <HeartPulse className="h-6 w-6 text-primary" />
-          <h1 className="text-xl font-bold">Heal Now</h1>
-        </div>
+    <div className="relative min-h-screen w-full">
+      <div className="absolute top-6 left-6 flex items-center gap-2 text-foreground/80">
+        <HeartPulse className="h-6 w-6 text-primary" />
+        <h1 className="text-xl font-bold">Heal Now</h1>
+      </div>
+      <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
         <div className="text-center max-w-xl space-y-6 animate-in fade-in duration-500">
           <div className="bg-background/80 p-6 rounded-lg border text-sm text-foreground/90 space-y-4">
             <p className="font-bold text-center text-base flex items-center justify-center">
@@ -41,7 +41,7 @@ export default function Home() {
             Get the Fix
           </Button>
         </div>
-      </>
-    </main>
+      </main>
+    </div>
   );
 }
